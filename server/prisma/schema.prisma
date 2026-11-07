@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Arcana {
+  MAJOR
+  MINOR
+}
+
+enum Suit {
+  WANDS
+  CUPS
+  SWORDS
+  PENTACLES
+}
+
+// The order of a real reading. A reading can only move forward.
+enum ReadingStatus {
+  INTENTION_SET // question written, spread chosen
+  SHUFFLED      // full 78-card deck shuffled and stored on the server
+  CUT           // optional deck cut done (or skipped)
+  LOCKED        // cards chosen; selection and orientations are final
+  REVEALED      // cards turned over
+  INTERPRETED   // interpretations generated
+}
+
+enum InterpretationType {
+  TRADITIONAL
+  AI
+}
+
+// All 78 cards. Meanings are curated by us, never written by the AI.
+model TarotCard {
+  id               Int     @id // 0-77, fixed
+  name             String  @unique
+  arcana           Arcana
+  suit             Suit? // null for Major Arcana
+  number           Int // 0-21 for Major, 1-14 for Minor (11-14 = Page..King)
+  uprightKeywords  String[]
+  reversedKeywords String[]
+  uprightMeaning   String // stored separately, even if reversals are off
+  reversedMeaning  String
+  imageFile        String? // our licensed/original artwork
+
+  drawn DrawnCard[]
+}
+
+model TarotSpread {
+  id          Int    @id @default(autoincrement())
+  slug        String @unique // "one-card", "three-card", "celtic-cross"
+  name        String
+  description String
+  cardCount   Int
+
+  positions SpreadPosition[]
+  readings  Reading[]
+}
+
+model SpreadPosition {
+  id        Int    @id @default(autoincrement())
+  spreadId  Int
+  order     Int // 1, 2, 3...
+  name      String // "Past", "Present", "Future"
+  meaning   String // what this position represents
+
+  spread TarotSpread @relation(fields: [spreadId], references: [id])
+  drawn  DrawnCard[]
+
+  @@unique([spreadId, order])
+}
+
+model Reading {
+  id               String        @id @default(uuid())
+  userId           String? // accounts come later
+  question         String // the intention
+  spreadId         Int
+  reversalsEnabled Boolean // shown to the user BEFORE drawing
+  status           ReadingStatus @default(INTENTION_SET)
+
+  // The shuffled deck (card ids in order). Stays on the server, never sent to the browser.
+  deckOrder Int[]
+  cutIndex  Int? // where the deck was cut, if at all
+
+  createdAt  DateTime  @default(now())
+  lockedAt   DateTime?
+  revealedAt DateTime?
+
+  spread          TarotSpread      @relation(fields: [spreadId], references: [id])
+  drawnCards      DrawnCard[]
+  interpretations Interpretation[]
+}
+
+// Written once when the selection is locked. Never updated.
+model DrawnCard {
+  id         Int     @id @default(autoincrement())
+  readingId  String
+  positionId Int
+  cardId     Int
+  deckIndex  Int // which face-down slot the user tapped
+  reversed   Boolean // independent random choice per card
+
+  reading  Reading        @relation(fields: [readingId], references: [id], onDelete: Cascade)
+  position SpreadPosition @relation(fields: [positionId], references: [id])
+  card     TarotCard      @relation(fields: [cardId], references: [id])
+
+  @@unique([readingId, cardId]) // no duplicate card in a reading
+  @@unique([readingId, positionId]) // one card per position
+}
+
+model Interpretation {
+  id        Int                @id @default(autoincrement())
+  readingId String
+  type      InterpretationType
+  content   String
+  model     String? // which AI model, for AI interpretations
+  createdAt DateTime           @default(now())
+
+  reading Reading @relation(fields: [readingId], references: [id], onDelete: Cascade)
+
+  @@unique([readingId, type])
+}

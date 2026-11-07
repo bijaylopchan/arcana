@@ -1,0 +1,8 @@
+{
+  "name": "tarot-app",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev:server": "npm run dev --workspace server"
+  }
+}
