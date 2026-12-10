@@ -6,7 +6,7 @@ import type {
   RegisterCredentials,
 } from '../types/auth'
 
-const API = 'http://localhost:4000/api'
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api'
 
 // Shared API request function
 export async function apiFetch(
