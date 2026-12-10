@@ -8,4 +8,5 @@ export type CardSeed = {
   reversedKeywords: string[];
   uprightMeaning: string;
   reversedMeaning: string;
+  imageFile?: string | null;
 };

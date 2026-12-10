@@ -1,4 +1,34 @@
-node_modules
-dist
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.vercel/
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS files
 .DS_Store
+
+# Backup files
+*.backup
+*.bak
+
+# Editor settings
+.vscode/
+.idea/
+
+# Testing
+coverage/
+
+# TypeScript cache
+*.tsbuildinfo

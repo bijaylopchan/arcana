@@ -1,3 +1,4 @@
+
 import type { CardSeed } from "./types.js";
 
 // Each entry: [upright keywords, reversed keywords, upright meaning, reversed meaning]
@@ -186,7 +187,12 @@ const pentacles: Entry[] = [
    "Material success pursued at the cost of everything else, or stubborn stewardship."],
 ];
 
-const suits: { key: "WANDS" | "CUPS" | "SWORDS" | "PENTACLES"; label: string; start: number; entries: Entry[] }[] = [
+const suits: {
+  key: "WANDS" | "CUPS" | "SWORDS" | "PENTACLES";
+  label: string;
+  start: number;
+  entries: Entry[];
+}[] = [
   { key: "WANDS", label: "Wands", start: 22, entries: wands },
   { key: "CUPS", label: "Cups", start: 36, entries: cups },
   { key: "SWORDS", label: "Swords", start: 50, entries: swords },
@@ -194,7 +200,10 @@ const suits: { key: "WANDS" | "CUPS" | "SWORDS" | "PENTACLES"; label: string; st
 ];
 
 export const minorArcana: CardSeed[] = suits.flatMap((suit) => {
-  if (suit.entries.length !== 14) throw new Error(`${suit.label} must have 14 cards`);
+  if (suit.entries.length !== 14) {
+    throw new Error(`${suit.label} must have 14 cards`);
+  }
+
   return suit.entries.map(([upK, revK, upM, revM], i): CardSeed => ({
     id: suit.start + i,
     name: `${RANKS[i]} of ${suit.label}`,
@@ -205,5 +214,8 @@ export const minorArcana: CardSeed[] = suits.flatMap((suit) => {
     reversedKeywords: revK.split("|"),
     uprightMeaning: upM,
     reversedMeaning: revM,
+    imageFile: `cards/${
+      suit.label === "Pentacles" ? "Pents" : suit.label
+    }${String(i + 1).padStart(2, "0")}.jpg`,
   }));
 });

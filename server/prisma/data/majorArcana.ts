@@ -1,3 +1,4 @@
+
 import type { CardSeed } from "./types.js";
 
 type Major = Omit<CardSeed, "arcana" | "suit">;
@@ -115,4 +116,11 @@ const cards: Major[] = [
     reversedMeaning: "Almost there, but something is unfinished. Closure may need one more step." },
 ];
 
-export const majorArcana: CardSeed[] = cards.map((c) => ({ ...c, arcana: "MAJOR", suit: null }));
+export const majorArcana: CardSeed[] = cards.map((c) => ({
+  ...c,
+  arcana: "MAJOR",
+  suit: null,
+  imageFile: `cards/${String(c.id).padStart(2, "0")}_${c.name
+    .replace(/^The /, "")
+    .replaceAll(" ", "_")}.jpg`,
+}));

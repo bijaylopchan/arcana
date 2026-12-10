@@ -1,0 +1,511 @@
+/* =========================================
+   ARCANA — AUTHENTICATION NAVIGATION
+========================================= */
+
+.auth-nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
+    min-width: 0;
+}
+
+.auth-nav-link {
+    border: none;
+    background: transparent;
+    color: #c8b9ce;
+    padding: 8px 2px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.auth-nav-link:hover:not(:disabled) {
+    color: #e8c98b;
+}
+
+.auth-signup-button {
+    border: 1px solid #c8a66c;
+    background: #c8a66c;
+    color: #17101d;
+    padding: 10px 18px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.auth-signup-button:hover {
+    background: #e0c28b;
+}
+
+.auth-user-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e8c98b;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    min-width: 0;
+    max-width: 180px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.auth-user-name span {
+    color: #d9b875;
+    font-size: 18px;
+}
+
+.auth-nav-loading {
+    color: #998ba1;
+    font-size: 11px;
+}
+
+.auth-session-error {
+    margin: 0;
+    padding: 14px 20px;
+    background: rgba(160, 65, 80, 0.1);
+    border-bottom: 1px solid rgba(229, 155, 155, 0.2);
+    color: #e59b9b;
+    font-size: 12px;
+    text-align: center;
+}
+
+.auth-welcome-message {
+    color: #d7b779;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+/* =========================================
+   AUTHENTICATION MODAL
+========================================= */
+
+.auth-backdrop {
+    z-index: 1100;
+    background: rgba(5, 3, 9, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.reading-modal.auth-modal {
+    width: min(100%, 480px);
+    max-width: 480px;
+    padding: 42px 40px 30px;
+    background:
+        radial-gradient(ellipse at top,
+            rgba(104, 66, 120, 0.2),
+            transparent 55%),
+        #1c1426;
+    border: 1px solid rgba(205, 174, 112, 0.45);
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.6),
+        0 0 45px rgba(104, 66, 120, 0.12);
+    animation: auth-modal-arrive 350ms ease both;
+}
+
+.auth-modal .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    margin: 0;
+    float: none;
+}
+
+.auth-header {
+    text-align: center;
+}
+
+.auth-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 23px;
+    border: 1px solid rgba(216, 184, 121, 0.4);
+    border-radius: 50%;
+    color: #e5c77e;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    background: radial-gradient(circle,
+            rgba(216, 184, 121, 0.1),
+            transparent 75%);
+    box-shadow: 0 0 28px rgba(216, 184, 121, 0.08);
+}
+
+.auth-header .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+.auth-modal .auth-header h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.auth-description {
+    color: #b7aaba;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 340px;
+    margin: 0 auto 26px;
+}
+
+/* =========================================
+   AUTHENTICATION TABS
+========================================= */
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(205, 174, 112, 0.2);
+}
+
+.auth-tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #998ba1;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 14px 10px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+}
+
+.auth-tab:hover:not(:disabled) {
+    color: #e8c98b;
+    background: rgba(216, 184, 121, 0.04);
+}
+
+.auth-tab.active {
+    color: #e8c98b;
+}
+
+.auth-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: #c8a66c;
+}
+
+/* =========================================
+   LOGIN AND REGISTRATION FORM
+========================================= */
+
+.auth-form {
+    text-align: left;
+}
+
+.auth-field {
+    margin-bottom: 19px;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #c9a86d;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+}
+
+.auth-field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 13px 14px;
+    background: #130d1c;
+    border: 1px solid rgba(205, 174, 112, 0.25);
+    border-radius: 2px;
+    outline: none;
+    color: #f2e9d7;
+    font-size: 13px;
+    line-height: 1.5;
+    caret-color: #d8b879;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+.auth-field input:focus {
+    border-color: #c9a86d;
+    background: #181020;
+    box-shadow: 0 0 0 3px rgba(201, 168, 109, 0.07);
+}
+
+.auth-field input::placeholder {
+    color: #817588;
+    font-size: 12px;
+}
+
+.auth-field input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-field input:-webkit-autofill,
+.auth-field input:-webkit-autofill:hover,
+.auth-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f2e9d7;
+    -webkit-box-shadow: 0 0 0 1000px #130d1c inset;
+    caret-color: #d8b879;
+}
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.auth-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.auth-password-wrapper input {
+    padding-right: 65px;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #c9a86d;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 7px 3px;
+}
+
+.auth-password-toggle:hover {
+    color: #f2d9a4;
+}
+
+/* =========================================
+   AUTHENTICATION ACTIONS
+========================================= */
+
+.primary-button.auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 25px;
+    padding: 15px 20px;
+    letter-spacing: 0.8px;
+}
+
+.auth-submit span {
+    margin-left: 0;
+}
+
+.auth-form .form-error {
+    padding: 12px 14px;
+    margin: 15px 0;
+    border: 1px solid rgba(229, 155, 155, 0.2);
+    background: rgba(160, 65, 80, 0.08);
+    border-radius: 2px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.auth-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 25px;
+    color: #a99caf;
+    font-size: 12px;
+}
+
+.auth-switch button {
+    background: transparent;
+    border: none;
+    color: #e8c98b;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 5px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.auth-switch button:hover:not(:disabled) {
+    color: #ffe8b0;
+}
+
+.auth-footer-note {
+    color: #9b8666 !important;
+    border-top: 1px solid rgba(205, 174, 112, 0.13);
+    padding-top: 20px;
+    margin: 25px 0 0;
+    font-size: 8px !important;
+    letter-spacing: 1.8px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* =========================================
+   AUTHENTICATION ANIMATION
+========================================= */
+
+@keyframes auth-modal-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1100px) {
+    .auth-nav-actions {
+        gap: 12px;
+    }
+
+    .auth-user-name {
+        max-width: 120px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .auth-nav-actions {
+        gap: 10px;
+    }
+
+    .auth-signup-button {
+        padding: 10px 13px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+    .auth-nav-actions {
+        gap: 12px;
+    }
+
+    .auth-nav-link {
+        font-size: 11px;
+    }
+
+    .auth-signup-button {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+
+    .auth-nav-actions .nav-button {
+        display: none;
+    }
+
+    .auth-user-name {
+        font-size: 13px;
+        max-width: 120px;
+    }
+
+    .auth-welcome-message {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .reading-modal.auth-modal {
+        padding: 35px 26px 25px;
+    }
+
+    .auth-modal .auth-header h2 {
+        font-size: 32px;
+    }
+
+    .auth-symbol {
+        width: 56px;
+        height: 56px;
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .auth-field input {
+        font-size: 16px;
+    }
+
+    .auth-field input::placeholder {
+        font-size: 12px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .reading-modal.auth-modal {
+        padding: 35px 22px 25px;
+    }
+
+    .auth-modal .auth-header h2 {
+        font-size: 30px;
+    }
+
+    .auth-nav-actions {
+        gap: 9px;
+    }
+
+    .auth-user-name {
+        max-width: 90px;
+        font-size: 12px;
+    }
+
+    .auth-signup-button {
+        padding: 8px 10px;
+    }
+
+    .auth-footer-note {
+        font-size: 7px !important;
+        letter-spacing: 1.3px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .reading-modal.auth-modal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
